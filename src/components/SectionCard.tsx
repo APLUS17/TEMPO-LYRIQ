@@ -113,30 +113,17 @@ export default function SectionCard({
       {/* Header */}
       <div className="flex items-center justify-between p-4">
         <div className="flex items-center space-x-3">
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={toggleCollapse}
-            className="text-gray-400 hover:text-white h-6 w-6"
-          >
-            {section.isCollapsed ? (
-              <ChevronRight className="h-4 w-4" />
-            ) : (
-              <ChevronDown className="h-4 w-4" />
-            )}
-          </Button>
-
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button
                 variant="ghost"
-                className="text-white hover:bg-gray-700 font-medium bg-gray-700 rounded-lg px-4 py-2"
+                className="text-white hover:bg-gray-700 font-medium bg-gray-700 rounded-lg px-4 py-2 justify-start"
               >
                 {getSectionLabel()}
                 <ChevronDown className="h-4 w-4 ml-2" />
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent className="bg-gray-800 border-gray-600">
+            <DropdownMenuContent className="bg-gray-800 border-gray-600" align="start">
               {sectionTypes.map((type) => (
                 <DropdownMenuItem
                   key={type.value}

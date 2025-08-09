@@ -170,7 +170,8 @@ export default function LyricEditor() {
             {/* Add section button */}
             <Button
               onClick={addSection}
-              className="w-full h-12 bg-gray-700 hover:bg-gray-600 text-white rounded-2xl font-medium"
+              variant="ghost"
+              className="w-full h-12 text-gray-400 hover:text-white hover:bg-gray-800 rounded-2xl font-medium border border-gray-700 hover:border-gray-600 transition-all duration-200"
             >
               <Plus className="h-4 w-4 mr-2" />
               add section

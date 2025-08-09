@@ -141,15 +141,6 @@ export default function Sidebar({ isOpen, onToggle }: SidebarProps) {
           </div>
         </div>
       </div>
-      {/* Mobile menu button */}
-      <Button
-        variant="ghost"
-        size="icon"
-        onClick={onToggle}
-        className="fixed z-30 lg:hidden bg-black/40 backdrop-blur-xl hover:bg-black/60 text-white border border-white/20 transition-all duration-200 left-4 top-[53px]"
-      >
-        <Menu className="h-4 w-4" />
-      </Button>
     </>
   );
 }
