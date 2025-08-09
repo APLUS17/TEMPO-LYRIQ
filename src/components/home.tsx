@@ -10,26 +10,14 @@ function Home() {
 
   return (
     <SongProvider>
-      <div className="min-h-screen bg-gradient-to-br from-gray-950 via-gray-900 to-black overflow-hidden flex flex-col">
+      <div className="bg-gray-900 flex flex-col min-h-screen">
         <Header />
-        <div className="flex-1 flex overflow-hidden relative">
-          {/* Background pattern */}
-          <div className="absolute inset-0 opacity-5">
-            <div
-              className="absolute inset-0"
-              style={{
-                backgroundImage: `radial-gradient(circle at 25% 25%, #3b82f6 0%, transparent 50%), 
-                               radial-gradient(circle at 75% 75%, #8b5cf6 0%, transparent 50%)`,
-                backgroundSize: "400px 400px",
-              }}
-            />
-          </div>
-
+        <Sidebar
+          onToggle={() => setSidebarOpen(!sidebarOpen)}
+          className=" static"
+        />
+        <div className="flex-1 flex overflow-hidden">
           <LyricEditor />
-          <Sidebar
-            isOpen={sidebarOpen}
-            onToggle={() => setSidebarOpen(!sidebarOpen)}
-          />
         </div>
         <Toaster />
       </div>

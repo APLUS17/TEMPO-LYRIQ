@@ -150,15 +150,8 @@ export default function LyricEditor() {
   const { totalWords, totalChars } = getTotalStats();
 
   return (
-    <div className="flex-1 bg-transparent overflow-hidden relative z-10">
+    <div className="flex-1 bg-gray-900 overflow-hidden">
       <div className="h-full flex flex-col">
-        {/* Song header */}
-        <div className="p-6 border-b border-white/10 bg-black/20 backdrop-blur-xl">
-          <h1 className="text-3xl font-bold text-white flex">
-            Lyrics + Structure
-          </h1>
-        </div>
-
         {/* Sections */}
         <div className="flex-1 overflow-y-auto p-6">
           <div className="space-y-6">
@@ -177,8 +170,7 @@ export default function LyricEditor() {
             {/* Add section button */}
             <Button
               onClick={addSection}
-              variant="outline"
-              className="w-full h-12 border-dashed border-white/30 text-gray-400 hover:text-white hover:border-white/50 bg-white/5 hover:bg-white/10 transition-all duration-200"
+              className="w-full h-12 bg-gray-700 hover:bg-gray-600 text-white rounded-2xl font-medium"
             >
               <Plus className="h-4 w-4 mr-2" />
               add section

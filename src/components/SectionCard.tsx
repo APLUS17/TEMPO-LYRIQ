@@ -109,15 +109,15 @@ export default function SectionCard({
   };
 
   return (
-    <div className="bg-white/5 backdrop-blur-sm rounded-xl border border-white/10 overflow-hidden transition-all duration-300 hover:border-white/20 hover:bg-white/10 hover:shadow-xl hover:shadow-blue-500/10">
+    <div className="bg-gray-800 rounded-2xl overflow-hidden">
       {/* Header */}
-      <div className="flex items-center justify-between p-4 border-b border-white/10">
+      <div className="flex items-center justify-between p-4">
         <div className="flex items-center space-x-3">
           <Button
             variant="ghost"
             size="icon"
             onClick={toggleCollapse}
-            className="text-gray-400 hover:text-white hover:bg-white/10 h-6 w-6 transition-all duration-200"
+            className="text-gray-400 hover:text-white h-6 w-6"
           >
             {section.isCollapsed ? (
               <ChevronRight className="h-4 w-4" />
@@ -130,20 +130,20 @@ export default function SectionCard({
             <DropdownMenuTrigger asChild>
               <Button
                 variant="ghost"
-                className="text-white hover:bg-gray-800 font-medium"
+                className="text-white hover:bg-gray-700 font-medium bg-gray-700 rounded-lg px-4 py-2"
               >
                 {getSectionLabel()}
                 <ChevronDown className="h-4 w-4 ml-2" />
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent className="bg-black/80 backdrop-blur-xl border-white/20">
+            <DropdownMenuContent className="bg-gray-800 border-gray-600">
               {sectionTypes.map((type) => (
                 <DropdownMenuItem
                   key={type.value}
                   onClick={() => handleTypeChange(type.value)}
                   className={cn(
                     "text-white hover:bg-gray-700",
-                    section.type === type.value && "bg-blue-600/20",
+                    section.type === type.value && "bg-gray-600",
                   )}
                 >
                   {type.label}
@@ -153,60 +153,28 @@ export default function SectionCard({
           </DropdownMenu>
         </div>
 
-        <div className="flex items-center space-x-2">
-          {/* Recording button */}
+        <div className="flex items-center">
           <Button
-            onClick={onOpenRecorder}
             variant="ghost"
             size="icon"
-            className="text-gray-400 hover:text-red-400 hover:bg-red-500/10 h-8 w-8 transition-all duration-200"
-            title="Record voice note"
+            className="text-gray-400 hover:text-white h-10 w-10"
           >
-            <Mic className="h-4 w-4" />
+            <svg className="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M3 3h2v2H3V3zm4 0h2v2H7V3zm4 0h2v2h-2V3zm4 0h2v2h-2V3zm4 0h2v2h-2V3zM3 7h2v2H3V7zm4 0h2v2H7V7zm4 0h2v2h-2V7zm4 0h2v2h-2V7zm4 0h2v2h-2V7zM3 11h2v2H3v-2zm4 0h2v2H7v-2zm4 0h2v2h-2v-2zm4 0h2v2h-2v-2zm4 0h2v2h-2v-2zM3 15h2v2H3v-2zm4 0h2v2H7v-2zm4 0h2v2h-2v-2zm4 0h2v2h-2v-2zm4 0h2v2h-2v-2zM3 19h2v2H3v-2zm4 0h2v2H7v-2zm4 0h2v2h-2v-2zm4 0h2v2h-2v-2zm4 0h2v2h-2v-2z" />
+            </svg>
           </Button>
-
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button
-                variant="ghost"
-                size="icon"
-                className="text-gray-400 hover:text-white hover:bg-white/10 h-8 w-8 transition-all duration-200"
-              >
-                <MoreVertical className="h-4 w-4" />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent
-              align="end"
-              className="bg-black/80 backdrop-blur-xl border-white/20"
-            >
-              <DropdownMenuItem
-                onClick={onDuplicate}
-                className="text-white hover:bg-gray-700"
-              >
-                <Copy className="h-4 w-4 mr-2" />
-                Duplicate
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                onClick={() => setShowDeleteDialog(true)}
-                className="text-red-400 hover:bg-red-900/20"
-              >
-                <Trash2 className="h-4 w-4 mr-2" />
-                Delete
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
         </div>
       </div>
 
       {/* Content */}
       {!section.isCollapsed && (
-        <div className="p-4">
+        <div className="p-4 pt-0">
           <Textarea
             ref={textareaRef}
             value={section.content}
             onChange={(e) => handleContentChange(e.target.value)}
             placeholder={getPlaceholder()}
-            className="min-h-[120px] bg-transparent border-none resize-none text-white placeholder-gray-500 focus:ring-0 focus:outline-none text-base leading-relaxed selection:bg-blue-500/30"
+            className="min-h-[120px] bg-transparent border-none resize-none text-gray-400 placeholder-gray-500 focus:ring-0 focus:outline-none text-base leading-relaxed"
             style={{ height: "auto" }}
             onInput={(e) => {
               const target = e.target as HTMLTextAreaElement;
@@ -219,7 +187,7 @@ export default function SectionCard({
 
       {/* Delete confirmation dialog */}
       <AlertDialog open={showDeleteDialog} onOpenChange={setShowDeleteDialog}>
-        <AlertDialogContent className="bg-black/80 backdrop-blur-xl border-white/20">
+        <AlertDialogContent className="bg-gray-800 border-gray-600">
           <AlertDialogHeader>
             <AlertDialogTitle className="text-white">
               Delete {getSectionLabel()}?
